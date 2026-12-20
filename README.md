@@ -39,7 +39,52 @@
 ### Step 12: 
   Stop
 # Program:
+
+#include <stdio.h>
+
+void swapv(int, int);
+void swapr(int *, int *);
+
+int main()
+{
+    int a = 10, b = 20;
+
+    printf("Before call by value: a = %d, b = %d\n", a, b);
+    swapv(a, b);
+    printf("After call by value: a = %d, b = %d\n", a, b);
+
+    printf("Before call by reference: a = %d, b = %d\n", a, b);
+    swapr(&a, &b);
+    printf("After call by reference: a = %d, b = %d\n", a, b);
+
+    return 0;
+}
+
+void swapv(int x, int y)
+{
+    int temp;
+
+    temp = x;
+    x = y;
+    y = temp;
+
+    printf("Inside swapv: x = %d, y = %d\n", x, y);
+}
+
+void swapr(int *x, int *y)
+{
+    int temp;
+
+    temp = *x;
+    *x = *y;
+    *y = temp;
+
+    printf("Inside swapr: a = %d, b = %d\n", *x, *y);
+}
+
 # Output:
+<img width="430" height="187" alt="image" src="https://github.com/user-attachments/assets/554dba7d-52d2-4d92-88f6-df0bbf1cb296" />
+
 # Result: 
   Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -77,7 +122,39 @@
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+int fibo(int x);
+
+int main()
+{
+    int n, i;
+
+    printf("Enter the number of terms: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series:\n");
+
+    for (i = 0; i < n; i++)
+    {
+        printf("%d ", fibo(i));
+    }
+
+    return 0;
+}
+
+int fibo(int x)
+{
+    if (x == 0 || x == 1)
+        return x;
+    else
+        return fibo(x - 1) + fibo(x - 2);
+}
+
 # Output:
+<img width="322" height="111" alt="image" src="https://github.com/user-attachments/assets/246d86dc-b73e-4a20-a5bd-13b59aaf47e5" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -119,7 +196,44 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 12:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void printEvenOdd(int cur, int limit);
+
+int main()
+{
+    int lowerLimit, upperLimit;
+
+    printf("Enter lower limit: ");
+    scanf("%d", &lowerLimit);
+
+    printf("Enter upper limit: ");
+    scanf("%d", &upperLimit);
+
+    printf("Sequence:\n");
+
+    printEvenOdd(lowerLimit, upperLimit);
+
+    return 0;
+}
+
+void printEvenOdd(int cur, int limit)
+{
+    if (cur > limit)
+        return;
+
+    if (cur == limit || cur + 2 > limit)
+        printf("%d", cur);
+    else
+        printf("%d, ", cur);
+
+    printEvenOdd(cur + 2, limit);
+}
+
 # Output:
+<img width="252" height="141" alt="image" src="https://github.com/user-attachments/assets/7c359fbb-9dea-4bf4-919f-927da4f30082" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -161,7 +275,53 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 11:
   Stop
 # Program:
+
+#include <stdio.h>
+#include <stdlib.h>
+
+int main()
+{
+    int *ptr, n, i, sum = 0;
+
+    printf("Enter the number of integers: ");
+    scanf("%d", &n);
+
+    if (n <= 0)
+    {
+        printf("Invalid size");
+        return 0;
+    }
+
+    ptr = calloc(n, sizeof(int));
+
+    if (ptr == NULL)
+    {
+        printf("Memory allocation failed");
+        return 0;
+    }
+
+    printf("Enter %d integers:\n", n);
+
+    for (i = 0; i < n; i++)
+    {
+        scanf("%d", ptr + i);
+    }
+
+    for (i = 0; i < n; i++)
+    {
+        sum = sum + *(ptr + i);
+    }
+
+    printf("Sum = %d", sum);
+
+    free(ptr);
+
+    return 0;
+}
+
 # Output:
+<img width="391" height="128" alt="image" src="https://github.com/user-attachments/assets/da7e6265-4a05-4b5d-93ae-0349aa0e0f1c" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
 
@@ -197,6 +357,43 @@ Thus, the program was implemented and executed successfully, and the required ou
 ### Step 10:
   Stop
 # Program:
+
+#include <stdio.h>
+
+void displayArray(int *arr, int size);
+
+int main()
+{
+    int arr[5], i;
+
+    printf("Enter 5 integers:\n");
+
+    for (i = 0; i < 5; i++)
+    {
+        scanf("%d", &arr[i]);
+    }
+
+    displayArray(arr, 5);
+
+    return 0;
+}
+
+void displayArray(int *arr, int size)
+{
+    int i;
+
+    printf("Array elements:\n");
+
+    for (i = 0; i < size; i++)
+    {
+        printf("%d ", *(arr + i));
+    }
+}
+
+
 # Output:
+
+<img width="226" height="135" alt="image" src="https://github.com/user-attachments/assets/1ce3a44b-c91f-436d-ad30-68565823e432" />
+
 # Result: 
 Thus, the program was implemented and executed successfully, and the required output was obtained.
